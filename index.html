@@ -35,12 +35,6 @@
       text-align: center;
       backdrop-filter: blur(18px);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      animation: fadeIn 0.45s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .logo-wrap {
@@ -136,12 +130,11 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 15px;
       padding: 10px 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      color: inherit;
     }
 
     .info-item:active {
-      transform: scale(0.98);
       background: rgba(255, 255, 255, 0.09);
     }
 
@@ -162,25 +155,10 @@
       flex-shrink: 0;
     }
 
-    .icon-gold {
-      background: rgba(249, 115, 22, 0.16);
-      border: 1px solid rgba(249, 115, 22, 0.3);
-    }
-
-    .icon-green {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-
-    .icon-blue {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-    }
-
-    .icon-red {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
+    .icon-gold { background: rgba(249, 115, 22, 0.16); border: 1px solid rgba(249, 115, 22, 0.3); }
+    .icon-green { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.3); }
+    .icon-blue { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.3); }
+    .icon-red { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.3); }
 
     .item-title {
       font-size: 13.5px;
@@ -206,20 +184,15 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border: none;
       border-radius: 15px;
       background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
       color: #ffffff;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
-      cursor: pointer;
+      text-decoration: none;
       box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
-      transition: transform 0.15s ease;
-    }
-
-    .btn-channel:active {
-      transform: scale(0.97);
     }
 
     .status {
@@ -260,7 +233,7 @@
     </div>
 
     <div class="info-list">
-      <div class="info-item" onclick="openTg('https://t.me')">
+      <a class="info-item" href="https://t.me" onclick="openTg(event, 'https://t.me')">
         <div class="item-left">
           <div class="item-icon icon-gold">🎬</div>
           <div>
@@ -269,9 +242,9 @@
           </div>
         </div>
         <div class="item-arrow">›</div>
-      </div>
+      </a>
 
-      <div class="info-item" onclick="openTg('https://t.me')">
+      <a class="info-item" href="https://t.me" onclick="openTg(event, 'https://t.me')">
         <div class="item-left">
           <div class="item-icon icon-green">📝</div>
           <div>
@@ -280,9 +253,9 @@
           </div>
         </div>
         <div class="item-arrow">›</div>
-      </div>
+      </a>
 
-      <div class="info-item" onclick="openTg('https://t.me')">
+      <a class="info-item" href="https://t.me" onclick="openTg(event, 'https://t.me')">
         <div class="item-left">
           <div class="item-icon icon-blue">👤</div>
           <div>
@@ -291,9 +264,9 @@
           </div>
         </div>
         <div class="item-arrow">›</div>
-      </div>
+      </a>
 
-      <div class="info-item" onclick="openTg('https://t.me')">
+      <a class="info-item" href="https://t.me" onclick="openTg(event, 'https://t.me')">
         <div class="item-left">
           <div class="item-icon icon-red">🆘</div>
           <div>
@@ -302,39 +275,32 @@
           </div>
         </div>
         <div class="item-arrow">›</div>
-      </div>
+      </a>
     </div>
 
-    <button class="btn-channel" onclick="openTg('https://t.me')">
+    <a class="btn-channel" href="https://t.me/mproductiontj" onclick="openTg(event, 'https://t.me/mproductiontj')">
       📢 Гузариш ба канали MPRODUCTION.TJ
-    </button>
+    </a>
 
-    <div class="status" id="statusText">Кушодани канали расмӣ...</div>
+    <div class="status">Барои кушодани канал тугмаро пахш кунед</div>
   </div>
 
   <script>
     const tg = window.Telegram.WebApp;
-    const channelUsername = "mproductiontj";
-
     tg.ready();
     tg.expand();
 
     if (tg.setHeaderColor) tg.setHeaderColor('#231c16');
     if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0c10');
 
-    function openTg(url) {
-      tg.openTelegramLink(url);
-      setTimeout(() => {
-        tg.close();
-      }, 400);
+    function openTg(e, url) {
+      e.preventDefault();
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.location.href = url;
+      }
     }
-
-    setTimeout(() => {
-      window.location.href = "tg://resolve?domain=" + channelUsername;
-      setTimeout(() => {
-        tg.close();
-      }, 600);
-    }, 500);
   </script>
 </body>
 </html>
