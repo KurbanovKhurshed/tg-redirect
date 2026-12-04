@@ -1,3 +1,15 @@
+Отличный логотип! Чтобы он отображался в вашем Mini App, загрузите эту картинку в ваш репозиторий tg-redirect на GitHub под именем logo.png (или logo.jpg) и обновите одну строку в index.html.
+
+Шаг 1. Загрузите логотип в репозиторий tg-redirect
+
+1. Откройте ваш репозиторий tg-redirect на GitHub.
+2. Нажмите кнопку Add file (Добавить файл) → Upload files (Загрузить файлы).
+3. Выберите этот логотип с телефона, переименуйте его при загрузке или убедитесь, что файл называется logo.png (если сохранился как .jpg, укажите в коде ниже logo.jpg), и нажмите Commit changes.
+
+Шаг 2. Обновите index.html под этот логотип
+
+Я настроил рамку логотипа так, чтобы белая снежная окантовка и оранжевая киноплёнка вашего знака красиво выделялись на тёмном фоне:
+html
 <!DOCTYPE html>
 <html lang="tg">
 <head>
@@ -15,7 +27,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1f1b18 0%, #0b0c10 100%);
+      background: radial-gradient(circle at top, #231c16 0%, #0b0c10 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -27,7 +39,7 @@
       width: 100%;
       max-width: 380px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       border-radius: 26px;
       padding: 22px 18px 20px;
       text-align: center;
@@ -42,13 +54,13 @@
     }
 
     .logo-wrap {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 12px;
       padding: 3px;
       border-radius: 50%;
       background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 28px rgba(234, 88, 12, 0.45);
     }
 
     .logo {
@@ -56,15 +68,15 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #121318;
+      background: #e5e7eb;
       display: block;
     }
 
     .brand-tag {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fbbf24;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fb923c;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.9px;
@@ -78,7 +90,7 @@
       font-size: 21px;
       font-weight: 900;
       letter-spacing: 0.6px;
-      background: linear-gradient(90deg, #ffffff 0%, #fde68a 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #fed7aa 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
@@ -91,7 +103,6 @@
       margin-bottom: 16px;
     }
 
-    /* Блок успехов и достижений */
     .achievements {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -100,8 +111,8 @@
     }
 
     .ach-box {
-      background: rgba(245, 158, 11, 0.07);
-      border: 1px solid rgba(245, 158, 11, 0.2);
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.22);
       border-radius: 14px;
       padding: 10px 6px;
     }
@@ -109,7 +120,7 @@
     .ach-num {
       font-size: 15px;
       font-weight: 900;
-      color: #fbbf24;
+      color: #fb923c;
       margin-bottom: 2px;
     }
 
@@ -162,8 +173,8 @@
     }
 
     .icon-gold {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.3);
     }
 
     .icon-green {
@@ -208,12 +219,12 @@
       padding: 14px;
       border: none;
       border-radius: 15px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #0b0c10;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
       transition: transform 0.15s ease;
     }
 
@@ -231,9 +242,11 @@
 <body>
   <div class="card">
     <div class="logo-wrap">
+      <!-- Файл logo.png из вашего репозитория tg-redirect -->
       <img
         class="logo"
-        src="https://t.me"
+        src="logo.png"
+        onerror="this.src='https://t.me'"
         alt="MPRODUCTION.TJ"
       >
     </div>
@@ -242,7 +255,6 @@
     <h1>MPRODUCTION.TJ</h1>
     <p class="subtitle">ХУШ ОМАДЕД БА БОТИ АСЛИИ «𝐌𝐏𝐑𝐎𝐃𝐔𝐂𝐓𝐈𝐎𝐍.𝐓𝐉»</p>
 
-    <!-- Блок успехов и достижений -->
     <div class="achievements">
       <div class="ach-box">
         <div class="ach-num">6.8K+</div>
@@ -318,14 +330,13 @@
     tg.ready();
     tg.expand();
 
-    if (tg.setHeaderColor) tg.setHeaderColor('#1f1b18');
+    if (tg.setHeaderColor) tg.setHeaderColor('#231c16');
     if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0c10');
 
     function openTg(url) {
       tg.openTelegramLink(url);
     }
 
-    // Автоматически открывает ТОЛЬКО основной канал при запуске Mini App
     setTimeout(() => {
       openTg(mainChannelUrl);
       document.getElementById('statusText').textContent = 'Барои бозгашт ба канал тугмаи болоро пахш кунед';
@@ -333,3 +344,6 @@
   </script>
 </body>
 </html>
+Используйте код с осторожностью.
+В коде добавлен запасной вариант onerror: пока файл logo.png загружается на GitHub Pages или если он загрузится под другим именем, автоматически подставится аватарка из вашего канала, чтобы картинка никогда не выглядела битой.
+Нужна ли помощь с загрузкой файла logo.png на GitHub или с изменением показателей в карточках достижений?
