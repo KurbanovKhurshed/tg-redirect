@@ -285,7 +285,7 @@
     <div class="status">Гузариш ба канал... Агар кушода нашавад, тугмаро пахш кунед</div>
   </div>
 
-  <script>
+    <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     const channelUrl = "https://t.me/mproductiontj";
 
@@ -295,11 +295,12 @@
       if (tg.setHeaderColor) tg.setHeaderColor('#231c16');
       if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0c10');
 
-      if (tg.openTelegramLink) {
+      if (tg.openTelegramLink && !sessionStorage.getItem('mprod_redirected')) {
+        sessionStorage.setItem('mprod_redirected', '1');
         tg.openTelegramLink(channelUrl);
         setTimeout(() => {
           tg.close();
-        }, 1300);
+        }, 1000);
       }
     }
 
@@ -312,5 +313,6 @@
       }
     }
   </script>
+
 </body>
 </html>
