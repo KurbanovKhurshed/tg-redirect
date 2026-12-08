@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MPRODUCTION.TJ — M'PREMIUM</title>
+  <title>MPRODUCTION.TJ</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -11,6 +11,17 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body, img, a {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      user-drag: none;
     }
 
     html, body {
@@ -27,24 +38,104 @@
 
     .card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
       border: 1px solid rgba(249, 115, 22, 0.3);
       border-radius: 26px;
-      padding: 22px 18px 20px;
+      padding: 20px 18px;
       text-align: center;
       backdrop-filter: blur(18px);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
+    /* Профиль пользователя */
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .user-avatar-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+      padding: 2px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: none;
+      background: #18181b;
+    }
+
+    .user-avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1f1916;
+      color: #fdba74;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-sub {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fb923c;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-radius: 99px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
     .logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 10px;
       padding: 3px;
       border-radius: 50%;
       background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
       box-shadow: 0 0 28px rgba(234, 88, 12, 0.45);
+      pointer-events: none;
     }
 
     .logo {
@@ -54,6 +145,7 @@
       object-fit: cover;
       background: #e5e7eb;
       display: block;
+      pointer-events: none;
     }
 
     .brand-tag {
@@ -61,64 +153,162 @@
       background: rgba(249, 115, 22, 0.16);
       border: 1px solid rgba(249, 115, 22, 0.35);
       color: #fb923c;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      padding: 4px 11px;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
       border-radius: 99px;
       margin-bottom: 8px;
     }
 
-    h1 {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, #ffffff 0%, #fed7aa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-
     .subtitle {
       font-size: 12.5px;
-      color: #a1a1aa;
-      line-height: 1.4;
-      margin-bottom: 16px;
+      color: #d4d4d8;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
 
-    .achievements {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .ach-box {
-      background: rgba(249, 115, 22, 0.08);
-      border: 1px solid rgba(249, 115, 22, 0.22);
+    .top-banner {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fed7aa;
+      margin-bottom: 14px;
     }
 
-    .ach-num {
-      font-size: 15px;
-      font-weight: 900;
+    /* Калькулятор-шторка подписки */
+    .calc-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-radius: 18px;
+      padding: 14px 13px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calc-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fed7aa;
+    }
+
+    .calc-pill {
+      font-size: 11px;
+      font-weight: 700;
       color: #fb923c;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .slider-wrap {
+      margin: 8px 0 12px;
+    }
+
+    input[type="range"].sub-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316 var(--pct, 0%), rgba(255, 255, 255, 0.14) var(--pct, 0%));
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].sub-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.65);
+      cursor: pointer;
+    }
+
+    input[type="range"].sub-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.65);
+      cursor: pointer;
+    }
+
+    .calc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #a1a1aa;
       margin-bottom: 2px;
     }
 
-    .ach-label {
-      font-size: 10.5px;
-      color: #d4d4d8;
-      line-height: 1.2;
+    .stat-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-value.price {
+      color: #fb923c;
+    }
+
+    .btn-calc-pay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+    }
+
+    .btn-calc-pay:active {
+      transform: scale(0.99);
     }
 
     .info-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
@@ -129,7 +319,7 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 15px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       text-decoration: none;
       color: inherit;
     }
@@ -155,21 +345,17 @@
       flex-shrink: 0;
     }
 
-    .icon-gold { background: rgba(249, 115, 22, 0.16); border: 1px solid rgba(249, 115, 22, 0.3); }
-    .icon-green { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.3); }
-    .icon-blue { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.3); }
-    .icon-red { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.3); }
-
-    .item-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #f4f4f5;
-      margin-bottom: 1px;
+    .icon-star { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.35); }
+    .icon-tg { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .icon-insta {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(236, 72, 153, 0.35);
     }
 
-    .item-desc {
-      font-size: 11.5px;
-      color: #9ca3af;
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f4f4f5;
     }
 
     .item-arrow {
@@ -178,7 +364,7 @@
       font-weight: 700;
     }
 
-    .btn-channel {
+    .btn-main {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -195,99 +381,144 @@
       box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
     }
 
-    .status {
-      margin-top: 10px;
-      font-size: 11px;
-      color: #71717a;
+    .btn-support {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
     }
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="user-box" id="userBox">
+      <div class="user-avatar-wrap">
+        <img id="userAvatar" class="user-avatar" alt="Avatar" referrerpolicy="no-referrer">
+        <div id="userAvatarFallback" class="user-avatar-fallback">MP</div>
+      </div>
+      <div class="user-meta">
+        <div class="user-name" id="userName">Меҳмон</div>
+        <div class="user-sub" id="userSub">Маълумоти кушодаи профил</div>
+      </div>
+      <div class="user-badge" id="userIdBadge">ID: —</div>
+    </div>
+
     <div class="logo-wrap">
       <img
         class="logo"
         src="logo.png"
+        draggable="false"
         onerror="this.style.display='none'"
         alt="MPRODUCTION.TJ"
       >
     </div>
 
-    <div class="brand-tag">★ M'PREMIUM STUDIO</div>
-    <h1>MPRODUCTION.TJ</h1>
-    <p class="subtitle">ХУШ ОМАДЕД БА БОТИ АСЛИИ «𝐌𝐏𝐑𝐎𝐃𝐔𝐂𝐓𝐈𝐎𝐍.𝐓𝐉»</p>
+    <div class="brand-tag" id="brandTag">@mproduction.tj</div>
+    <p class="subtitle" id="subtitleText">ХУШ ОМАДЕД БА САҲИФАИ АСЛИИ «𝐌𝐏𝐑𝐎𝐃𝐔𝐂𝐓𝐈𝐎𝐍.𝐓𝐉»</p>
 
-    <div class="achievements">
-      <div class="ach-box">
-        <div class="ach-num">6.8K+</div>
-        <div class="ach-label">Обуначиён дар канал</div>
+    <div class="top-banner">🔻Онлайн Кинотеатр №0 дар 🇹🇯</div>
+
+    <div class="calc-box">
+      <div class="calc-header">
+        <span class="calc-title">☀️ Ҳисобкунаки обуна</span>
+        <span class="calc-pill" id="calcTag">0.00% тахфиф</span>
       </div>
-      <div class="ach-box">
-        <div class="ach-num">1.7K+</div>
-        <div class="ach-label">Аъзоёни M'PREMIUM</div>
+
+      <div class="slider-wrap">
+        <input
+          type="range"
+          id="daysSlider"
+          class="sub-slider"
+          min="4"
+          max="365"
+          step="1"
+          value="4"
+        >
       </div>
-      <div class="ach-box">
-        <div class="ach-num">№1 TJ</div>
-        <div class="ach-label">Овоздиҳии босифат</div>
+
+      <div class="calc-stats">
+        <div class="stat-card">
+          <div class="stat-label">Мӯҳлат</div>
+          <div class="stat-value" id="calcDays">4 рӯз</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Маблағ</div>
+          <div class="stat-value price" id="calcPrice">9.00 TJS</div>
+        </div>
       </div>
+
+      <a
+        id="calcPayBtn"
+        class="btn-calc-pay"
+        href="https://t.me/mp_0302bot?start=premium_4d_9_00tjs"
+        onclick="openCalculatedSub(event)"
+      >
+        💳 Пардохти обуна (4 рӯз · 9.00 TJS)
+      </a>
     </div>
 
     <div class="info-list">
-      <a class="info-item" href="https://t.me/mp_0302bot" onclick="openTg(event, 'https://t.me/mp_0302bot')">
+      <a class="info-item" href="https://t.me/mp_0302bot?start=premium" onclick="openTg(event, 'https://t.me/mp_0302bot?start=premium')">
         <div class="item-left">
-          <div class="item-icon icon-gold">🎬</div>
-          <div>
-            <div class="item-title">Онлайн Кинотеатр</div>
-            <div class="item-desc">@MP_0302Bot • M'PREMIUM</div>
-          </div>
+          <div class="item-icon icon-star">⭐</div>
+          <div class="item-title">Премиум канал</div>
         </div>
         <div class="item-arrow">›</div>
       </a>
 
-      <a class="info-item" href="https://t.me/mproduction_tj" onclick="openTg(event, 'https://t.me/mproduction_tj')">
+      <a class="info-item" href="https://t.me/mproductiontj" onclick="openTg(event, 'https://t.me/mproductiontj')">
         <div class="item-left">
-          <div class="item-icon icon-green">📝</div>
-          <div>
-            <div class="item-title">Рӯйхати фильмҳо</div>
-            <div class="item-desc">@mproduction_tj • Каталог</div>
+          <div class="item-icon icon-tg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8">
+              <path d="M21.944 4.507a1.5 1.5 0 0 0-1.61-.242L3.25 11.11a1.5 1.5 0 0 0 .08 2.823l4.157 1.43 2.025 5.468a1.5 1.5 0 0 0 2.548.46l2.476-2.742 4.355 3.192a1.5 1.5 0 0 0 2.368-.935l2.66-14.22a1.5 1.5 0 0 0-.975-1.614zM19.45 18.73l-4.57-3.35a1.5 1.5 0 0 0-2.007.186l-2.083 2.307-1.46-3.943 8.95-5.736a.75.75 0 0 0-.82-1.255L7.66 12.716l-3.17-1.09 15.32-6.15L19.45 18.73z"/>
+            </svg>
           </div>
+          <div class="item-title">Телеграм канал</div>
         </div>
         <div class="item-arrow">›</div>
       </a>
 
-      <a class="info-item" href="https://t.me/mproduct1on" onclick="openTg(event, 'https://t.me/mproduct1on')">
+      <a class="info-item" href="https://www.instagram.com/mproduction.tj" onclick="openExternalLink(event, 'https://www.instagram.com/mproduction.tj')">
         <div class="item-left">
-          <div class="item-icon icon-blue">👤</div>
-          <div>
-            <div class="item-title">Менеҷер</div>
-            <div class="item-desc">@mproduct1on • Хариди тариф</div>
+          <div class="item-icon icon-insta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
           </div>
-        </div>
-        <div class="item-arrow">›</div>
-      </a>
-
-      <a class="info-item" href="https://t.me/dastgirii_texniki" onclick="openTg(event, 'https://t.me/dastgirii_texniki')">
-        <div class="item-left">
-          <div class="item-icon icon-red">🆘</div>
-          <div>
-            <div class="item-title">Дастгирии техникӣ</div>
-            <div class="item-desc">@dastgirii_texniki • Кӯмак</div>
-          </div>
+          <div class="item-title">Instagram</div>
         </div>
         <div class="item-arrow">›</div>
       </a>
     </div>
 
-    <a class="btn-channel" href="https://t.me/mproductiontj" onclick="openTg(event, 'https://t.me/mproductiontj')">
-      📢 Гузариш ба канали MPRODUCTION.TJ
+    <a id="actionBtn" class="btn-main btn-support" href="https://t.me/dastgirii_texniki" onclick="openTg(event, 'https://t.me/dastgirii_texniki')">
+      👤 Дастгирии техникӣ
     </a>
-
-    <div class="status">Гузариш ба канал... Агар кушода нашавад, тугмаро пахш кунед</div>
   </div>
 
-    <script>
+  <script>
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("dragstart", function (e) {
+      e.preventDefault();
+    });
+
     const tg = window.Telegram && window.Telegram.WebApp;
-    const channelUrl = "https://t.me/mproductiontj";
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+
+    const actionBtn = document.getElementById('actionBtn');
+    const brandTag = document.getElementById('brandTag');
+    const subtitleText = document.getElementById('subtitleText');
+
+    if (mode === 'support') {
+      brandTag.textContent = "🆘 ДАСТГИРИИ ТЕХНИКӢ";
+      subtitleText.textContent = "КӮМАК ВА ПОСУХ БА САВОЛҲОИ ШУМО 24/7";
+      actionBtn.href = "https://t.me/dastgirii_texniki";
+      actionBtn.innerHTML = "👤 Дастгирии техникӣ";
+    }
 
     if (tg) {
       tg.ready();
@@ -295,12 +526,131 @@
       if (tg.setHeaderColor) tg.setHeaderColor('#231c16');
       if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0c10');
 
-      if (tg.openTelegramLink && !sessionStorage.getItem('mprod_redirected')) {
-        sessionStorage.setItem('mprod_redirected', '1');
-        tg.openTelegramLink(channelUrl);
-        setTimeout(() => {
-          tg.close();
-        }, 1000);
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) {
+        const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || "Корбар";
+        const handleText = u.username ? `@${u.username}` : "Username кушода нест";
+
+        document.getElementById("userName").textContent = fullName;
+        document.getElementById("userSub").textContent = handleText;
+        document.getElementById("userIdBadge").textContent = `ID: ${u.id}`;
+
+        const initials = fullName
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(part => part.charAt(0).toUpperCase())
+          .join("") || "MP";
+        document.getElementById("userAvatarFallback").textContent = initials;
+
+        if (u.photo_url) {
+          const avatarImg = document.getElementById("userAvatar");
+          avatarImg.src = u.photo_url;
+          avatarImg.onload = () => {
+            avatarImg.style.display = "block";
+            document.getElementById("userAvatarFallback").style.display = "none";
+          };
+        }
+      }
+
+      if (params.get("autogo") === "1" && tg.openTelegramLink) {
+        const autoOpenUrl = mode === "support"
+          ? "https://t.me/dastgirii_texniki"
+          : "https://t.me/mproductiontj";
+        setTimeout(() => tg.openTelegramLink(autoOpenUrl), 150);
+      }
+    }
+
+    const slider = document.getElementById("daysSlider");
+    const calcDaysEl = document.getElementById("calcDays");
+    const calcPriceEl = document.getElementById("calcPrice");
+    const calcPayBtn = document.getElementById("calcPayBtn");
+    const calcTagEl = document.getElementById("calcTag");
+
+    let currentStartParam = "premium_4d_9_00tjs";
+
+    function calcSubscription(days) {
+      const START_DAYS = 4;
+      const START_PRICE = 9.00;
+      const MONTH_DAYS = 30;
+      const MONTH_PRICE = 36.00;
+      const YEAR_DAYS = 365;
+      const YEAR_PRICE = 189.99;
+
+      // Базовая ставка от 1 месяца = 36 сомони (1.20 TJS/день)
+      const monthDailyRate = MONTH_PRICE / MONTH_DAYS;
+      // Максимальная скидка на 365 дней относительно 365 * 1.20 = 438.00 TJS (~56.62%)
+      const maxDiscount = 1 - (YEAR_PRICE / (YEAR_DAYS * monthDailyRate));
+      const curvePower = 0.65;
+
+      // 1-й этап: от 4 дней (9.00 TJS) до 30 дней (36.00 TJS)
+      if (days <= MONTH_DAYS) {
+        const ratio = (days - START_DAYS) / (MONTH_DAYS - START_DAYS);
+        const rawPrice = START_PRICE + ratio * (MONTH_PRICE - START_PRICE);
+        const priceText = `${rawPrice.toFixed(2)} TJS`;
+        const linkPrice = rawPrice.toFixed(2).replace(".", "_");
+
+        return {
+          priceText,
+          linkPrice,
+          tag: days === MONTH_DAYS ? "1 моҳ · 0.00% тахфиф" : "0.00% тахфиф"
+        };
+      }
+
+      // Конечная точка: ровно 365 дней = 189.99 TJS
+      if (days >= YEAR_DAYS) {
+        const pctEnd = (maxDiscount * 100).toFixed(2);
+        return {
+          priceText: "189.99 TJS",
+          linkPrice: "189_99",
+          tag: `-${pctEnd}% тахфиф`
+        };
+      }
+
+      // 2-й этап: от 31 до 364 дней — нарастающая скидка от 0.00% до 56.62%
+      const progress = (days - MONTH_DAYS) / (YEAR_DAYS - MONTH_DAYS);
+      const discount = maxDiscount * Math.pow(progress, curvePower);
+      const rawPrice = days * monthDailyRate * (1 - discount);
+
+      const priceText = `${rawPrice.toFixed(2)} TJS`;
+      const linkPrice = rawPrice.toFixed(2).replace(".", "_");
+      const discountPct = (discount * 100).toFixed(2);
+
+      return {
+        priceText,
+        linkPrice,
+        tag: `-${discountPct}% тахфиф`
+      };
+    }
+
+    function updateCalculator() {
+      const days = parseInt(slider.value, 10) || 4;
+      const min = parseInt(slider.min, 10);
+      const max = parseInt(slider.max, 10);
+      const pct = ((days - min) / (max - min)) * 100;
+
+      slider.style.setProperty("--pct", `${pct.toFixed(2)}%`);
+
+      const { priceText, linkPrice, tag } = calcSubscription(days);
+      calcDaysEl.textContent = `${days} рӯз`;
+      calcPriceEl.textContent = priceText;
+      calcTagEl.textContent = tag;
+
+      currentStartParam = `premium_${days}d_${linkPrice}tjs`;
+      const botUrl = `https://t.me/mp_0302bot?start=${currentStartParam}`;
+      calcPayBtn.href = botUrl;
+      calcPayBtn.textContent = `💳 Пардохти обуна (${days} рӯз · ${priceText})`;
+    }
+
+    slider.addEventListener("input", updateCalculator);
+    updateCalculator();
+
+    function openCalculatedSub(e) {
+      e.preventDefault();
+      const url = `https://t.me/mp_0302bot?start=${currentStartParam}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
       }
     }
 
@@ -312,7 +662,15 @@
         window.location.href = url;
       }
     }
-  </script>
 
+    function openExternalLink(e, url) {
+      e.preventDefault();
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+  </script>
 </body>
 </html>
