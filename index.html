@@ -13,10 +13,13 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       -webkit-touch-callout: none;
       -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body, img, a {
+    html, body, img, a, button, div, span {
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
@@ -69,6 +72,7 @@
       padding: 2px;
       flex-shrink: 0;
       overflow: hidden;
+      pointer-events: none;
     }
 
     .user-avatar {
@@ -78,6 +82,7 @@
       object-fit: cover;
       display: none;
       background: #18181b;
+      pointer-events: none;
     }
 
     .user-avatar-fallback {
@@ -91,6 +96,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
 
     .user-meta {
@@ -228,6 +234,7 @@
       background: linear-gradient(90deg, #f97316 var(--pct, 0%), rgba(255, 255, 255, 0.14) var(--pct, 0%));
       outline: none;
       cursor: pointer;
+      touch-action: pan-x;
     }
 
     input[type="range"].sub-slider::-webkit-slider-thumb {
@@ -295,7 +302,6 @@
       color: #ffffff;
       font-size: 13.5px;
       font-weight: 800;
-      text-decoration: none;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
     }
@@ -316,12 +322,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      width: 100%;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 15px;
       padding: 11px 12px;
-      text-decoration: none;
       color: inherit;
+      cursor: pointer;
     }
 
     .info-item:active {
@@ -377,7 +384,7 @@
       color: #ffffff;
       font-size: 15px;
       font-weight: 800;
-      text-decoration: none;
+      cursor: pointer;
       box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
     }
 
@@ -391,7 +398,7 @@
   <div class="card">
     <div class="user-box" id="userBox">
       <div class="user-avatar-wrap">
-        <img id="userAvatar" class="user-avatar" alt="Avatar" referrerpolicy="no-referrer">
+        <img id="userAvatar" class="user-avatar" alt="Avatar" draggable="false" referrerpolicy="no-referrer">
         <div id="userAvatarFallback" class="user-avatar-fallback">MP</div>
       </div>
       <div class="user-meta">
@@ -445,26 +452,26 @@
         </div>
       </div>
 
-      <a
+      <button
+        type="button"
         id="calcPayBtn"
         class="btn-calc-pay"
-        href="https://t.me/mp_0302bot?start=premium_4d_9_00tjs"
         onclick="openCalculatedSub(event)"
       >
         💳 Пардохти обуна (4 рӯз · 9.00 TJS)
-      </a>
+      </button>
     </div>
 
     <div class="info-list">
-      <a class="info-item" href="https://t.me/mp_0302bot?start=premium" onclick="openTg(event, 'https://t.me/mp_0302bot?start=premium')">
+      <button type="button" class="info-item" onclick="openTg(event, 'https://t.me/mp_0302bot?start=premium')">
         <div class="item-left">
           <div class="item-icon icon-star">⭐</div>
           <div class="item-title">Премиум канал</div>
         </div>
         <div class="item-arrow">›</div>
-      </a>
+      </button>
 
-      <a class="info-item" href="https://t.me/mproductiontj" onclick="openTg(event, 'https://t.me/mproductiontj')">
+      <button type="button" class="info-item" onclick="openTg(event, 'https://t.me/mproductiontj')">
         <div class="item-left">
           <div class="item-icon icon-tg">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8">
@@ -474,9 +481,9 @@
           <div class="item-title">Телеграм канал</div>
         </div>
         <div class="item-arrow">›</div>
-      </a>
+      </button>
 
-      <a class="info-item" href="https://www.instagram.com/mproduction.tj" onclick="openExternalLink(event, 'https://www.instagram.com/mproduction.tj')">
+      <button type="button" class="info-item" onclick="openExternalLink(event, 'https://www.instagram.com/mproduction.tj')">
         <div class="item-left">
           <div class="item-icon icon-insta">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -488,12 +495,12 @@
           <div class="item-title">Instagram</div>
         </div>
         <div class="item-arrow">›</div>
-      </a>
+      </button>
     </div>
 
-    <a id="actionBtn" class="btn-main btn-support" href="https://t.me/dastgirii_texniki" onclick="openTg(event, 'https://t.me/dastgirii_texniki')">
+    <button type="button" id="actionBtn" class="btn-main btn-support" onclick="openSupport(event)">
       👤 Дастгирии техникӣ
-    </a>
+    </button>
   </div>
 
   <script>
@@ -516,7 +523,6 @@
     if (mode === 'support') {
       brandTag.textContent = "🆘 ДАСТГИРИИ ТЕХНИКӢ";
       subtitleText.textContent = "КӮМАК ВА ПОСУХ БА САВОЛҲОИ ШУМО 24/7";
-      actionBtn.href = "https://t.me/dastgirii_texniki";
       actionBtn.innerHTML = "👤 Дастгирии техникӣ";
     }
 
@@ -576,13 +582,10 @@
       const YEAR_DAYS = 365;
       const YEAR_PRICE = 189.99;
 
-      // Базовая ставка от 1 месяца = 36 сомони (1.20 TJS/день)
       const monthDailyRate = MONTH_PRICE / MONTH_DAYS;
-      // Максимальная скидка на 365 дней относительно 365 * 1.20 = 438.00 TJS (~56.62%)
       const maxDiscount = 1 - (YEAR_PRICE / (YEAR_DAYS * monthDailyRate));
       const curvePower = 0.65;
 
-      // 1-й этап: от 4 дней (9.00 TJS) до 30 дней (36.00 TJS)
       if (days <= MONTH_DAYS) {
         const ratio = (days - START_DAYS) / (MONTH_DAYS - START_DAYS);
         const rawPrice = START_PRICE + ratio * (MONTH_PRICE - START_PRICE);
@@ -596,7 +599,6 @@
         };
       }
 
-      // Конечная точка: ровно 365 дней = 189.99 TJS
       if (days >= YEAR_DAYS) {
         const pctEnd = (maxDiscount * 100).toFixed(2);
         return {
@@ -606,7 +608,6 @@
         };
       }
 
-      // 2-й этап: от 31 до 364 дней — нарастающая скидка от 0.00% до 56.62%
       const progress = (days - MONTH_DAYS) / (YEAR_DAYS - MONTH_DAYS);
       const discount = maxDiscount * Math.pow(progress, curvePower);
       const rawPrice = days * monthDailyRate * (1 - discount);
@@ -636,8 +637,6 @@
       calcTagEl.textContent = tag;
 
       currentStartParam = `premium_${days}d_${linkPrice}tjs`;
-      const botUrl = `https://t.me/mp_0302bot?start=${currentStartParam}`;
-      calcPayBtn.href = botUrl;
       calcPayBtn.textContent = `💳 Пардохти обуна (${days} рӯз · ${priceText})`;
     }
 
@@ -652,6 +651,10 @@
       } else {
         window.open(url, "_blank");
       }
+    }
+
+    function openSupport(e) {
+      openTg(e, "https://t.me/dastgirii_texniki");
     }
 
     function openTg(e, url) {
