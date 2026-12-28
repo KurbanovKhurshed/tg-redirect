@@ -280,9 +280,16 @@
     }
 
     .stat-value {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .stat-sub {
+      font-size: 10.5px;
+      color: #a1a1aa;
+      margin-top: 2px;
     }
 
     .stat-value.price {
@@ -426,7 +433,7 @@
     <div class="calc-box">
       <div class="calc-header">
         <span class="calc-title">☀️ Ҳисобкунаки обуна</span>
-        <span class="calc-pill" id="calcTag">0.00% тахфиф</span>
+        <span class="calc-pill" id="calcTag">0% тахфиф</span>
       </div>
 
       <div class="slider-wrap">
@@ -435,7 +442,7 @@
           id="daysSlider"
           class="sub-slider"
           min="4"
-          max="365"
+          max="360"
           step="1"
           value="4"
         >
@@ -445,10 +452,12 @@
         <div class="stat-card">
           <div class="stat-label">Мӯҳлат</div>
           <div class="stat-value" id="calcDays">4 рӯз</div>
+          <div class="stat-sub" id="calcDaysRaw">4 рӯз</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Маблағ</div>
           <div class="stat-value price" id="calcPrice">9.00 TJS</div>
+          <div class="stat-sub" id="calcNote">Тарофаи асосӣ</div>
         </div>
       </div>
 
@@ -568,76 +577,127 @@
 
     const slider = document.getElementById("daysSlider");
     const calcDaysEl = document.getElementById("calcDays");
+    const calcDaysRawEl = document.getElementById("calcDaysRaw");
     const calcPriceEl = document.getElementById("calcPrice");
+    const calcNoteEl = document.getElementById("calcNote");
     const calcPayBtn = document.getElementById("calcPayBtn");
     const calcTagEl = document.getElementById("calcTag");
 
+    const MONTH_STOPS = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360];
+    const SNAP_RADIUS = 3;
+
     let currentStartParam = "premium_4d_9_00tjs";
+
+    function snapDays(rawDays) {
+      for (const m of MONTH_STOPS) {
+        if (Math.abs(rawDays - m) <= SNAP_RADIUS) {
+          return { days: m, isMonthStop: true };
+        }
+      }
+      return { days: rawDays, isMonthStop: false };
+    }
+
+    function formatDuration(days) {
+      const months = Math.floor(days / 30);
+      const remDays = days % 30;
+
+      if (months > 0 && remDays > 0) {
+        return `${months} моҳ ва ${remDays} рӯз`;
+      }
+      if (months > 0) {
+        return `${months} моҳ`;
+      }
+      return `${days} рӯз`;
+    }
 
     function calcSubscription(days) {
       const START_DAYS = 4;
-      const START_PRICE = 9.00;
+      const START_PRICE = 9.0;
       const MONTH_DAYS = 30;
-      const MONTH_PRICE = 36.00;
-      const YEAR_DAYS = 365;
-      const YEAR_PRICE = 189.99;
+      const MONTH_PRICE = 29.0;
+      const MAX_DAYS = 360;
+      const MAX_PRICE = 99.0;
 
-      const monthDailyRate = MONTH_PRICE / MONTH_DAYS;
-      const maxDiscount = 1 - (YEAR_PRICE / (YEAR_DAYS * monthDailyRate));
-      const curvePower = 0.65;
+      if (days <= START_DAYS) {
+        return {
+          price: START_PRICE,
+          discountPct: 0,
+          note: "4 рӯз"
+        };
+      }
 
-      if (days <= MONTH_DAYS) {
+      if (days < MONTH_DAYS) {
         const ratio = (days - START_DAYS) / (MONTH_DAYS - START_DAYS);
-        const rawPrice = START_PRICE + ratio * (MONTH_PRICE - START_PRICE);
-        const priceText = `${rawPrice.toFixed(2)} TJS`;
-        const linkPrice = rawPrice.toFixed(2).replace(".", "_");
-
+        const price = START_PRICE + ratio * (MONTH_PRICE - START_PRICE);
         return {
-          priceText,
-          linkPrice,
-          tag: days === MONTH_DAYS ? "1 моҳ · 0.00% тахфиф" : "0.00% тахфиф"
+          price,
+          discountPct: 0,
+          note: "То 1 моҳ"
         };
       }
 
-      if (days >= YEAR_DAYS) {
-        const pctEnd = (maxDiscount * 100).toFixed(2);
+      if (days === MONTH_DAYS) {
         return {
-          priceText: "189.99 TJS",
-          linkPrice: "189_99",
-          tag: `-${pctEnd}% тахфиф`
+          price: MONTH_PRICE,
+          discountPct: 0,
+          note: "1 моҳ"
         };
       }
 
-      const progress = (days - MONTH_DAYS) / (YEAR_DAYS - MONTH_DAYS);
-      const discount = maxDiscount * Math.pow(progress, curvePower);
-      const rawPrice = days * monthDailyRate * (1 - discount);
+      // Для 30..360 дней: базовая цена без скидки = (days / 30) * 29
+      // Скидка плавно растёт от 0% (на 30 дн.) до 71.55% (на 360 дн., где цена ровно 99.00 TJS)
+      const basePrice = (days / MONTH_DAYS) * MONTH_PRICE;
+      const maxDiscount = 1 - MAX_PRICE / ((MAX_DAYS / MONTH_DAYS) * MONTH_PRICE);
+      const progress = (days - MONTH_DAYS) / (MAX_DAYS - MONTH_DAYS);
+      const discount = maxDiscount * Math.pow(progress, 0.72);
 
-      const priceText = `${rawPrice.toFixed(2)} TJS`;
-      const linkPrice = rawPrice.toFixed(2).replace(".", "_");
-      const discountPct = (discount * 100).toFixed(2);
+      let price = days >= MAX_DAYS ? MAX_PRICE : basePrice * (1 - discount);
+
+      // Защита от дубля 99.00 TJS до 360 дней:
+      // если значение близко к MAX_PRICE, держим его ниже (98.xx), чтобы 99.00 было только на 12 мес.
+      const roundedPrice = Number(price.toFixed(2));
+      if (days < MAX_DAYS && roundedPrice >= MAX_PRICE) {
+        price = MAX_PRICE - 0.35;
+      }
+
+      const actualDiscountPct = Math.max(0, (1 - price / basePrice) * 100);
+      const monthIndex = days % 30 === 0 ? `${days / 30} моҳ` : "Скидка";
 
       return {
-        priceText,
-        linkPrice,
-        tag: `-${discountPct}% тахфиф`
+        price,
+        discountPct: actualDiscountPct,
+        note: monthIndex
       };
     }
 
     function updateCalculator() {
-      const days = parseInt(slider.value, 10) || 4;
+      const rawDays = parseInt(slider.value, 10) || 4;
+      const { days, isMonthStop } = snapDays(rawDays);
+
+      if (days !== rawDays) {
+        slider.value = String(days);
+      }
+
       const min = parseInt(slider.min, 10);
       const max = parseInt(slider.max, 10);
       const pct = ((days - min) / (max - min)) * 100;
-
       slider.style.setProperty("--pct", `${pct.toFixed(2)}%`);
 
-      const { priceText, linkPrice, tag } = calcSubscription(days);
-      calcDaysEl.textContent = `${days} рӯз`;
+      const { price, discountPct, note } = calcSubscription(days);
+      const priceText = `${price.toFixed(2)} TJS`;
+      const linkPrice = price.toFixed(2).replace(".", "_");
+      const durationText = formatDuration(days);
+
+      calcDaysEl.textContent = durationText;
+      calcDaysRawEl.textContent = `${days} рӯз`;
       calcPriceEl.textContent = priceText;
-      calcTagEl.textContent = tag;
+      calcNoteEl.textContent = isMonthStop ? `${days / 30} моҳ` : note;
+      calcTagEl.textContent = discountPct > 0
+        ? `-${discountPct.toFixed(1)}% тахфиф`
+        : "0% тахфиф";
 
       currentStartParam = `premium_${days}d_${linkPrice}tjs`;
-      calcPayBtn.textContent = `💳 Пардохти обуна (${days} рӯз · ${priceText})`;
+      calcPayBtn.textContent = `💳 Пардохти обуна (${durationText} · ${priceText})`;
     }
 
     slider.addEventListener("input", updateCalculator);
